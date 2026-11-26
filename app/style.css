@@ -1,0 +1,428 @@
+/* HomeLedger — a household ledger look: warm paper, pine green ink, amber for
+   savings and brick for overspending. System fonts only; nothing is fetched. */
+
+:root {
+  --paper: #f7f3ea;
+  --card: #fffdf7;
+  --ink: #1e2b26;
+  --ink-soft: #4c5a53;
+  --line: #ddd5c2;
+  --pine: #256b4a;
+  --pine-dark: #1b4f37;
+  --amber: #d9a441;
+  --amber-soft: #f3e3bd;
+  --brick: #c25e3f;
+  --sage: #e7ece3;
+  --shadow: 0 1px 3px rgba(30, 43, 38, 0.12);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+h1, h2, h3, .brand-name {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.2;
+  margin: 0;
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.35rem; margin-bottom: 0.25rem; }
+h3 { font-size: 1.1rem; }
+
+a { color: var(--pine); }
+a:hover { color: var(--pine-dark); }
+
+/* --- header ---------------------------------------------------------------- */
+
+.site-header {
+  background: var(--pine);
+  color: #f2f0e6;
+  border-bottom: 4px solid var(--amber);
+}
+
+.header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  color: #f2f0e6;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--amber);
+  color: var(--ink);
+  font-family: Georgia, serif;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.brand-name { font-size: 1.6rem; font-weight: bold; }
+.brand-sub { font-size: 0.9rem; opacity: 0.85; }
+
+.month-badge {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.site-nav {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+}
+
+.site-nav a {
+  color: #dce8df;
+  text-decoration: none;
+  padding: 0.6rem 0.85rem;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.site-nav a:hover { color: #fff; }
+.site-nav a.active { color: #fff; border-bottom-color: var(--amber); }
+
+/* --- layout ---------------------------------------------------------------- */
+
+.app {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 2rem;
+}
+
+.page-head { margin-bottom: 1.25rem; }
+.page-head p { color: var(--ink-soft); margin: 0.35rem 0 0; max-width: 62ch; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 1.25rem 1.35rem;
+  margin-bottom: 1.25rem;
+}
+
+.card-sub { color: var(--ink-soft); margin: 0.15rem 0 0.9rem; font-size: 0.95rem; }
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+.two-col .card { margin-bottom: 0; }
+
+/* --- KPI cards ------------------------------------------------------------- */
+
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.kpi {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--pine);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.kpi.good { border-left-color: var(--amber); }
+.kpi.bad { border-left-color: var(--brick); }
+.kpi-label { font-size: 0.85rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.04em; }
+.kpi-value { font-size: 1.5rem; font-family: Georgia, serif; }
+.kpi-note { font-size: 0.85rem; color: var(--ink-soft); }
+
+/* --- charts ---------------------------------------------------------------- */
+
+.donut-wrap {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.donut { width: 280px; max-width: 100%; height: auto; flex: none; }
+.donut-total { font-family: Georgia, serif; font-size: 1.7rem; font-weight: bold; fill: var(--ink); }
+.donut-caption { font-size: 0.8rem; fill: var(--ink-soft); }
+
+.legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.3rem 1.5rem;
+  flex: 1;
+  min-width: 260px;
+}
+
+.legend li { display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; }
+.legend b { margin-left: auto; font-variant-numeric: tabular-nums; }
+.swatch { width: 0.8rem; height: 0.8rem; border-radius: 3px; flex: none; }
+
+.plan-bars, .month-bars { width: 100%; height: auto; display: block; }
+.bar-label { font-size: 13px; fill: var(--ink); }
+.bar-track { fill: #ece7d8; }
+.bar-tick { stroke: var(--ink); stroke-width: 2.5; }
+.bar-value { font-size: 12.5px; fill: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.bar-value.over { fill: var(--brick); font-weight: 700; }
+.grid-line { stroke: #e3ddcb; stroke-width: 1; }
+.grid-label { font-size: 11px; fill: var(--ink-soft); }
+.month-label { font-size: 12.5px; fill: var(--ink); }
+.income-line { stroke: var(--pine); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.income-label { font-size: 11.5px; fill: var(--pine); font-weight: 600; }
+.chart-key { margin: 0.5rem 0 0; font-size: 0.9rem; color: var(--ink-soft); }
+.key-dot { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 2px; margin: 0 0.3rem 0 0.9rem; vertical-align: -0.05rem; }
+.key-dot:first-child { margin-left: 0; }
+
+/* --- bills, goals, lists --------------------------------------------------- */
+
+.bill-list { list-style: none; margin: 0 0 1rem; padding: 0; }
+.bill-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.bill-list li:last-child { border-bottom: 0; }
+.bill-list .due-date { color: var(--ink-soft); font-size: 0.9rem; }
+.bill-list b { margin-left: auto; font-variant-numeric: tabular-nums; }
+.bill-list .all-paid { color: var(--pine); }
+
+.progress {
+  height: 0.7rem;
+  background: #ece7d8;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0.5rem 0;
+}
+.progress span { display: block; height: 100%; background: var(--pine); border-radius: 999px; }
+
+.done-note { color: var(--pine); font-weight: 600; }
+
+.goal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.goal-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 1.1rem 1.2rem;
+}
+
+.goal-note { color: var(--ink-soft); font-size: 0.92rem; margin: 0.3rem 0 0.8rem; min-height: 2.6em; }
+.goal-figures { margin: 0; font-size: 0.95rem; }
+.goal-figures strong { font-size: 1.25rem; font-family: Georgia, serif; }
+.goal-remaining { color: var(--ink-soft); font-size: 0.9rem; margin: 0.2rem 0 0.8rem; }
+.topup-row { display: flex; gap: 0.5rem; }
+
+.insights { margin: 0; padding-left: 1.2rem; }
+.insights li { margin-bottom: 0.7rem; }
+.habits { margin: 0; padding-left: 1.2rem; }
+.habits li { margin-bottom: 0.9rem; }
+.habits p { margin: 0.2rem 0 0; color: var(--ink-soft); }
+
+/* --- forms, tables, buttons ----------------------------------------------- */
+
+.field { display: block; margin-bottom: 1rem; }
+.field > span { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 0.35rem; }
+.field input[type="range"] { width: 100%; accent-color: var(--pine); }
+
+.money-input {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 700;
+}
+/* The field row spreads its two ends apart; the pay input must sit next to its $. */
+.field > span.money-input { justify-content: flex-start; }
+.money-input input { width: 9rem; }
+
+input[type="number"], input[type="text"], input[type="date"], select {
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #c9c2ae;
+  border-radius: 8px;
+  padding: 0.5rem 0.65rem;
+}
+
+input:focus, select:focus, button:focus-visible, a:focus-visible {
+  outline: 3px solid rgba(37, 107, 74, 0.45);
+  outline-offset: 1px;
+}
+
+.tx-form {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8rem;
+  align-items: end;
+}
+.tx-form label { display: flex; flex-direction: column; gap: 0.3rem; font-weight: 600; font-size: 0.92rem; }
+.tx-form label.wide { grid-column: span 2; }
+.tx-form input, .tx-form select { width: 100%; }
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.8rem;
+}
+.filter-row label { font-weight: 600; display: flex; align-items: center; gap: 0.5rem; }
+.filter-count { color: var(--ink-soft); font-size: 0.92rem; }
+.filter-row .button { margin-left: auto; }
+
+.table-scroll { overflow-x: auto; }
+
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+thead th { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.unpaid td { background: #fdf6ec; }
+tr.paid td { color: var(--ink-soft); }
+.dot { display: inline-block; width: 0.65rem; height: 0.65rem; border-radius: 50%; margin-right: 0.4rem; vertical-align: 0; }
+
+.badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.badge.paid { background: var(--sage); color: var(--pine-dark); }
+.badge.due { background: #fbe9df; color: var(--brick); }
+
+.split-result {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+  margin: 0.5rem 0 1rem;
+}
+.split-box {
+  background: var(--sage);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  display: flex;
+  flex-direction: column;
+}
+.split-box.good { background: var(--amber-soft); }
+.split-box span { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); }
+.split-box strong { font-size: 1.45rem; font-family: Georgia, serif; }
+.split-box em { font-style: normal; font-size: 0.85rem; color: var(--ink-soft); }
+
+.verdict { background: #eef3ec; border-left: 4px solid var(--pine); padding: 0.7rem 0.9rem; border-radius: 0 8px 8px 0; margin: 0; }
+
+.compare td, .compare th { font-variant-numeric: tabular-nums; }
+
+.button {
+  display: inline-block;
+  background: var(--card);
+  color: var(--pine-dark);
+  border: 1.5px solid var(--pine);
+  border-radius: 8px;
+  padding: 0.5rem 0.95rem;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { background: #eef3ec; }
+.button.primary { background: var(--pine); color: #fff; }
+.button.primary:hover { background: var(--pine-dark); }
+.button.small { padding: 0.3rem 0.7rem; font-size: 0.9rem; }
+
+.link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--pine);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.link-button.danger { color: var(--brick); }
+.reset-line { text-align: center; margin-top: 1.5rem; }
+
+/* --- footer ---------------------------------------------------------------- */
+
+.site-footer {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 1.25rem 2rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+.site-footer p { margin: 0.25rem 0; }
+
+/* --- phone ----------------------------------------------------------------- */
+
+@media (max-width: 760px) {
+  .kpi-row { grid-template-columns: 1fr 1fr; }
+  .two-col { grid-template-columns: 1fr; }
+  .goal-grid { grid-template-columns: 1fr; }
+  .tx-form { grid-template-columns: 1fr 1fr; }
+  .tx-form label.wide { grid-column: span 2; }
+  .legend { grid-template-columns: 1fr; }
+  .donut-wrap { flex-direction: column; align-items: flex-start; }
+  .split-result { grid-template-columns: 1fr; }
+  h1 { font-size: 1.6rem; }
+}
+
+@media (max-width: 480px) {
+  body { font-size: 15px; }
+  .kpi-row { grid-template-columns: 1fr; }
+  .tx-form { grid-template-columns: 1fr; }
+  .tx-form label.wide { grid-column: span 1; }
+  .brand-sub { display: none; }
+  .app { padding-top: 1rem; }
+  /* Let the six links wrap to two rows so all of them are visible on a phone. */
+  .site-nav { flex-wrap: wrap; overflow-x: visible; }
+  .site-nav a { padding: 0.5rem 0.6rem; }
+}
